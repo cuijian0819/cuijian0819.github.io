@@ -9,12 +9,14 @@ interface Props {
 const { venueKey } = Astro.props
 
 const VENUE_ICON: Record<string, 'shield' | 'book' | 'database'> = {
+  PETS: 'shield',
   NDSS: 'shield',
   CCS: 'shield',
   Security: 'shield',
   ACL: 'book',
   NAACL: 'book',
   CIKM: 'database',
+  TKDE: 'database',
 }
 
 const icon = VENUE_ICON[venueKey]

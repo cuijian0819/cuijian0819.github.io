@@ -52,8 +52,10 @@ test('distinguishes preprints from accepted venues', async ({ page }) => {
   await page.goto('/')
   const preprints = page.locator('.paper .venue.preprint')
   await expect(preprints).toHaveCount(count(/^\s*abbr\s*=\s*\{arXiv/gm))
-  await expect(preprints.first()).toHaveText(/arXiv 20\d\d/)
-  await expect(preprints.first()).toHaveCSS('font-style', 'italic')
+  for (const preprint of await preprints.all()) {
+    await expect(preprint).toHaveText(/arXiv 20\d\d/)
+    await expect(preprint).toHaveCSS('font-style', 'italic')
+  }
 })
 
 // Press coverage was a grey footnote below the pdf links. It now leads them and is

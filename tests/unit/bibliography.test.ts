@@ -20,8 +20,9 @@ describe('loadPapers', () => {
   it('sorts year-descending, ties in file order', () => {
     const years = papers.map((p) => p.year)
     expect(years).toEqual([...years].sort((a, b) => b - a))
-    // The 2026 entries in file order: the preprint, then NDSS'26.
-    expect(papers.slice(0, 2).map((p) => p.key)).toEqual(['cui2026maris', 'li2025dissonances'])
+    const keys = papers.map((p) => p.key)
+    expect(byKey('cui2026maris').year).toBe(byKey('kim2027toxicity').year)
+    expect(keys.indexOf('cui2026maris')).toBeLessThan(keys.indexOf('kim2027toxicity'))
   })
 
   it('preserves title case', () => {
@@ -93,11 +94,9 @@ describe('loadPapers', () => {
     expect(byKey('lin2024malla').venue).toBe('USENIX Security 2024')
   })
 
-  // PaperEntry outlines the badge on venueKey === 'arXiv', so the preprints must
-  // carry that key rather than a target venue they have not been accepted to.
-  it('keys preprints on arXiv', () => {
-    expect(byKey('cui2026maris').venueKey).toBe('arXiv')
-    expect(byKey('cui2026maris').venue).toBe('arXiv 2026')
+  it('uses the accepted venue for Maris even though its PDF is on arXiv', () => {
+    expect(byKey('cui2026maris').venueKey).toBe('PETS')
+    expect(byKey('cui2026maris').venue).toBe('PETS 2027')
   })
 
   // venueKey drives the badge glyph, so it must stay the bare abbr: no year, and
