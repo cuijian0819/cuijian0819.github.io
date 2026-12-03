@@ -88,6 +88,9 @@ test('orders papers newest first', async ({ page }) => {
   await page.goto('/')
   const venues = await page.locator('.paper .venue').allTextContents()
   const years = venues.map((v) => Number(v.trim().slice(-4)))
-  expect(years).toEqual([...years].sort((a, b) => b - a))
-  expect(years[0]).toBe(2026)
+  const expectedYears = Array.from(
+    source.matchAll(/^\s*year\s*=\s*[{"]?(\d{4})/gim),
+    (match) => Number(match[1]),
+  ).sort((a, b) => b - a)
+  expect(years).toEqual(expectedYears)
 })
